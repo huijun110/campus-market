@@ -32,22 +32,14 @@ const TransactionQR: React.FC = () => {
         </div>
 
         {/* QR Code */}
-        <div className="p-6 flex justify-center items-center">
-          <div className="relative group">
-             {/* Decor corners */}
-            <div className="absolute top-[-8px] left-[-8px] w-6 h-6 border-t-4 border-l-4 border-primary rounded-tl-lg group-hover:top-[-10px] group-hover:left-[-10px] transition-all duration-500"></div>
-            <div className="absolute top-[-8px] right-[-8px] w-6 h-6 border-t-4 border-r-4 border-primary rounded-tr-lg group-hover:top-[-10px] group-hover:right-[-10px] transition-all duration-500"></div>
-            <div className="absolute bottom-[-8px] left-[-8px] w-6 h-6 border-b-4 border-l-4 border-primary rounded-bl-lg group-hover:bottom-[-10px] group-hover:left-[-10px] transition-all duration-500"></div>
-            <div className="absolute bottom-[-8px] right-[-8px] w-6 h-6 border-b-4 border-r-4 border-primary rounded-br-lg group-hover:bottom-[-10px] group-hover:right-[-10px] transition-all duration-500"></div>
-
-            <div className="bg-white p-2 rounded-xl">
+        <div className="p-8 flex justify-center items-center">
+            <div className="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
               <img
                 alt="Transaction QR Code"
-                className="w-48 h-48 object-contain mix-blend-multiply"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4UuAVkV9RExiJYqoRvvTbhBVNwqpqzIwM3_tG-ExXRJuMYIrVnTafFA9Tt98RgbSLdm1OpoSh0cptMlSl-nX78B28yb_98C-4SBNwfihPd_oJHj-acmbhpvqZJz1b5yqMzt2t7NZKytKZe7LOygVZTN8PEemD2kr8AffOV_7Zd-g3s1r2ZDoyYutcLIvhwB89-HcQaaULDHuhodoHKMaXV8HfrhTOHmbtSy2SfNQACZQlcZLhKOhoRIBZBBCSHaQ6t-Hp_-DW-w0"
+                className="w-48 h-48 object-contain"
+                src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=CampusMarketTransaction123"
               />
             </div>
-          </div>
         </div>
 
         {/* Instructions */}

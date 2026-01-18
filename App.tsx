@@ -14,6 +14,7 @@ import MyListings from './pages/MyListings';
 import PurchaseHistory from './pages/PurchaseHistory';
 import StudentVerification from './pages/StudentVerification';
 import Review from './pages/Review';
+import CategoryList from './pages/CategoryList';
 import BottomNav from './components/BottomNav';
 
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -26,7 +27,8 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     '/item',
     '/messages/',
     '/verify',
-    '/review'
+    '/review',
+    '/category'
   ];
   const shouldShowNav = !hideNavRoutes.some(route => location.pathname.startsWith(route));
 
@@ -57,6 +59,7 @@ const App: React.FC = () => {
           <Route path="/transaction/:id" element={<TransactionQR />} />
           <Route path="/verify" element={<StudentVerification />} />
           <Route path="/review/:id" element={<Review />} />
+          <Route path="/category/:categoryId" element={<CategoryList />} />
         </Routes>
       </Layout>
     </HashRouter>

@@ -9,17 +9,24 @@ const Home: React.FC = () => {
     <div className="flex flex-col gap-6 pb-24">
       {/* Header */}
       <header className="sticky top-0 z-20 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md px-4 pt-6 pb-2">
-        <div className="flex items-center justify-between mb-4">
-          <div className="flex flex-col">
-            <span className="text-xs font-semibold text-primary uppercase tracking-wider mb-0.5">当前位置</span>
-            <div className="flex items-center gap-1 cursor-pointer">
-              <h2 className="text-xl font-bold leading-tight tracking-tight text-slate-900 dark:text-white">北校区</h2>
-              <span className="material-symbols-outlined text-slate-400 text-[20px]">expand_more</span>
+        <div className="flex items-center justify-between mb-5">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 bg-gradient-to-tr from-primary to-primary-dark rounded-xl flex items-center justify-center shadow-lg shadow-primary/20 transform -rotate-3 hover:rotate-0 transition-transform duration-300">
+               <span className="material-symbols-outlined text-white text-[22px]">storefront</span>
+            </div>
+            <div>
+               <h1 className="text-xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-1">
+                 校园集市
+                 <span className="w-2 h-2 rounded-full bg-primary"></span>
+               </h1>
+               <p className="text-[10px] font-bold text-slate-400 dark:text-slate-500 tracking-widest uppercase">
+                 Campus Market
+               </p>
             </div>
           </div>
-          <button className="flex items-center justify-center w-10 h-10 rounded-full bg-white dark:bg-surface-dark shadow-sm border border-slate-100 dark:border-slate-800 text-slate-700 dark:text-slate-300 relative hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+          <button className="flex items-center justify-center w-10 h-10 rounded-full bg-white dark:bg-surface-dark shadow-sm border border-slate-100 dark:border-slate-800 text-slate-700 dark:text-slate-300 relative hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors active:scale-95">
             <span className="material-symbols-outlined">notifications</span>
-            <span className="absolute top-2 right-2.5 w-2 h-2 bg-red-500 rounded-full border border-white dark:border-surface-dark"></span>
+            <span className="absolute top-2.5 right-3 w-2 h-2 bg-red-500 rounded-full border border-white dark:border-surface-dark"></span>
           </button>
         </div>
         <div className="relative w-full group">
@@ -38,12 +45,16 @@ const Home: React.FC = () => {
       <section className="px-4 mt-2">
         <div className="grid grid-cols-2 gap-3">
           {[
-            { icon: 'menu_book', label: '课本教材', bg: 'bg-blue-50 dark:bg-blue-900/30', text: 'text-blue-600 dark:text-blue-400' },
-            { icon: 'laptop_mac', label: '数码电子', bg: 'bg-purple-50 dark:bg-purple-900/30', text: 'text-purple-600 dark:text-purple-400' },
-            { icon: 'bed', label: '宿舍生活', bg: 'bg-orange-50 dark:bg-orange-900/30', text: 'text-orange-600 dark:text-orange-400' },
-            { icon: 'sports_basketball', label: '运动户外', bg: 'bg-green-50 dark:bg-green-900/30', text: 'text-green-600 dark:text-green-400' },
+            { icon: 'menu_book', label: '课本教材', bg: 'bg-blue-50 dark:bg-blue-900/30', text: 'text-blue-600 dark:text-blue-400', id: 'books' },
+            { icon: 'laptop_mac', label: '数码电子', bg: 'bg-purple-50 dark:bg-purple-900/30', text: 'text-purple-600 dark:text-purple-400', id: 'electronics' },
+            { icon: 'bed', label: '宿舍生活', bg: 'bg-orange-50 dark:bg-orange-900/30', text: 'text-orange-600 dark:text-orange-400', id: 'lifestyle' },
+            { icon: 'sports_basketball', label: '运动户外', bg: 'bg-green-50 dark:bg-green-900/30', text: 'text-green-600 dark:text-green-400', id: 'sports' },
           ].map((item) => (
-            <button key={item.label} className="flex items-center gap-3 p-4 bg-white dark:bg-surface-dark rounded-xl shadow-sm border border-transparent hover:border-primary/30 transition-all active:scale-95 group">
+            <button 
+              key={item.label} 
+              onClick={() => navigate(`/category/${item.id}`)}
+              className="flex items-center gap-3 p-4 bg-white dark:bg-surface-dark rounded-xl shadow-sm border border-transparent hover:border-primary/30 transition-all active:scale-95 group"
+            >
               <div className={`w-10 h-10 rounded-full ${item.bg} flex items-center justify-center ${item.text} group-hover:brightness-95 transition-colors`}>
                 <span className="material-symbols-outlined">{item.icon}</span>
               </div>
